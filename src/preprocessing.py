@@ -67,68 +67,67 @@ def tokenize(text:str,*,lowercase:bool=True):
 
 
 def remove_stopwords(
-        tokens:list[str],
-        stopwords: set[str] | None=None,
-        *,
-        keep_negations: bool=True,
-        ):
+    tokens: list[str],
+    stopwords: set[str] | None = None,
+    *,
+    keep_negations: bool = True,
+) -> list[str]:
     """Filter stopwords from tokens, optionally preserving negation words."""
-     active_stops = DEFAULT_STOPWORDS if stopwords is None else stopwords
-        if keep_negations:
-            active_stops = active_stops - NEGATION_WORDS
-     return [tok for tok in tokens if tok not in active_stops]
+    active_stops = DEFAULT_STOPWORDS if stopwords is None else stopwords
+    if keep_negations:
+        active_stops = active_stops - NEGATION_WORDS
+    return [tok for tok in tokens if tok not in active_stops]
 
 
 def preprocess_text(
-        text: str,
-        *,
-        lowercase: bool = True,
-        remove_stops: bool = False,
-        keep_negations: bool = True,
-    ) -> list[str]:
-        """Run the full preprocessing pipeline on a raw string."""
-        tokens = tokenize(text, lowercase=lowercase)
-        if remove_stops:
-            tokens = remove_stopwords(tokens, keep_negations=keep_negations)
-        return tokens
+    text: str,
+    *,
+    lowercase: bool = True,
+    remove_stops: bool = False,
+    keep_negations: bool = True,
+) -> list[str]:
+    """Run the full preprocessing pipeline on a raw string."""
+    tokens = tokenize(text, lowercase=lowercase)
+    if remove_stops:
+        tokens = remove_stopwords(tokens, keep_negations=keep_negations)
+    return tokens
+
 
 
 def build_vocab(
-        tokenized_corpus: list[list[str]],
-        *,
-        min_freq: int = 1,
-        max_vocab_size: int | None = None,
-        specials: tuple[str, ...] = ("<PAD>","<UNK>"),
-        ):
+    tokenized_corpus: list[list[str]],
+    *,
+    min_freq: int = 1,
+    max_vocab_size: int | None = None,
+    specials: tuple[str, ...] = ("<PAD>", "<UNK>"),
+) -> dict[str, int]:
     """Build a deterministic token-to-id vocabulary from a tokenized corpus."""
-    counts = Counter(tok for doc in tokenized_corpus for tok
-                     in doc)
-    vocab: dict[str,int]={}
+    counts = Counter(tok for doc in tokenized_corpus for tok in doc)
+    vocab: dict[str, int] = {}
 
     for sp in specials:
         if sp not in vocab:
             vocab[sp] = len(vocab)
 
     sorted_tokens = sorted(
-            (tok for tok, freq in counts.items() if freq >= min_freq and tok not in vocab),
-            key=lambda tok: (-counts[tok], tok),
-        )
+        (tok for tok, freq in counts.items() if freq >= min_freq and tok not in vocab),
+        key=lambda tok: (-counts[tok], tok),
+    )
 
-        for tok in sorted_tokens:
-            if max_vocab_size is not None and len(vocab) >= max_vocab_size:
-                break
-            vocab[tok] = len(vocab)
+    for tok in sorted_tokens:
+        if max_vocab_size is not None and len(vocab) >= max_vocab_size:
+            break
+        vocab[tok] = len(vocab)
 
     return vocab
 
+
 def encode(
-        tokens: list[str],
-        vocab: dict[str, int],
-        unk_token: str = "<UNK>",
-    ) -> list[int]:
-        """Convert a list of tokens into integer IDs using vocab, mapping OOV tokens to unk_token."""
-        unk_id = vocab[unk_token]
+    tokens: list[str],
+    vocab: dict[str, int],
+    unk_token: str = "<UNK>",
+) -> list[int]:
+    """Convert a list of tokens into integer IDs using vocab, mapping OOV tokens to unk_token."""
+    unk_id = vocab[unk_token]
     return [vocab.get(tok, unk_id) for tok in tokens]
-
-
 
