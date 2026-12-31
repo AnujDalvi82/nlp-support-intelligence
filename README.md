@@ -72,3 +72,10 @@ Full local training output: `reports/training-report.md`.
 ```bash
 pytest
 ```
+
+## Deploy on Streamlit Community Cloud
+
+Main file: `app.py`. Requirements are in `requirements.txt`.
+No saved model is committed. On first use, the app downloads NLTK data,
+loads the Bitext dataset and trains the selected method once, then caches it.
+First prediction after a cold start is slow for that reason.
