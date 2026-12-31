@@ -73,6 +73,10 @@ Full local training output: `reports/training-report.md`.
 pytest
 ```
 
+## Live demo
+
+https://nlp-support-intelligence-l26hasgqw8h4fmngngdnqk.streamlit.app
+
 ## Deploy on Streamlit Community Cloud
 
 Main file: `app.py`. Requirements are in `requirements.txt`.
