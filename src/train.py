@@ -7,6 +7,8 @@ Dataset is synthetic, so that score is inflated;
 see the notebook for the full method comparison.
 """
 
+import os
+
 import joblib
 from datasets import load_dataset
 from sklearn.feature_extraction.text import TfidfVectorizer
@@ -47,6 +49,7 @@ def main():
     pred = model.predict(X_test)
     print(classification_report(y_test, pred))
     print("macro F1", round(f1_score(y_test, pred, average="macro"), 4))
+    os.makedirs("models", exist_ok=True)
     joblib.dump(model, "models/ticket_classifier.joblib")
     print("saved models/ticket_classifier.joblib")
 
