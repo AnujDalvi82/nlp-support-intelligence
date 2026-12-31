@@ -6,7 +6,10 @@ Run from the project root:
 
 import streamlit as st
 
+from src.intent import predict_intent
+from src.logging_store import log_prediction
 from src.methods import METHODS, predict_with_method
+from src.summarize import summarize
 from src.text_cleaning import clean, tokens
 
 st.set_page_config(page_title="NLP Support Intelligence", page_icon="🎫")
@@ -34,8 +37,14 @@ if st.button("Predict category", type="primary"):
     else:
         with st.spinner(f"Running {method}..."):
             result = predict_with_method(text, method)
+        intent = predict_intent(text)
+        needs_review = log_prediction(text, method, result["category"], result["confidence"], intent["intent"])
         st.success(f"Category: {result['category']}")
         st.metric("Confidence", f"{result['confidence']:.2%}")
+        st.write(f"Intent: {intent['intent']} ({intent['confidence']:.2%})")
+        st.write("Summary:", summarize(text))
+        if needs_review:
+            st.warning("Low confidence. In production this ticket goes to a human review queue.")
         with st.expander("How the text was cleaned"):
             st.write("Cleaned:", clean(text))
             st.write("Tokens:", tokens(text))
