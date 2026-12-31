@@ -83,3 +83,16 @@ Main file: `app.py`. Requirements are in `requirements.txt`.
 No saved model is committed. On first use, the app downloads NLTK data,
 loads the Bitext dataset and trains the selected method once, then caches it.
 First prediction after a cold start is slow for that reason.
+
+## Production pieces
+
+- Intent prediction: 27 finer labels under the 11 categories (`src/intent.py`).
+- Prediction logging: every prediction is appended to `logs/predictions.csv`;
+  confidence below 0.70 is flagged `needs_review` for a human queue.
+- Extractive summary: best sentences by content-word frequency, no invented words.
+- Docker: `docker build -t nlp-support .` then
+  `docker run -p 8000:8000 nlp-support` serves the FastAPI app.
+- CI: tests should run on every push (`.github/workflows/tests.yml`).
+
+Still missing for real production: real (non-synthetic) ticket data,
+drift monitoring over time, and authentication on the API.
