@@ -27,3 +27,10 @@ macro F1 0.994
 ```
 
 Unit tests: 5 passed (`tests/test_text_cleaning.py`).
+
+## Intent model
+
+TF-IDF (unigrams + bigrams) + Logistic Regression, 27 intents,
+same stratified split (test 5,375): macro F1 0.9902, accuracy 0.990,
+53 wrong. Weakest: delivery_options F1 0.950, track_order 0.969,
+change_order 0.972.

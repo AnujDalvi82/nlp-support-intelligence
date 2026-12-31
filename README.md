@@ -96,3 +96,8 @@ First prediction after a cold start is slow for that reason.
 
 Still missing for real production: real (non-synthetic) ticket data,
 drift monitoring over time, and authentication on the API.
+
+Intent classification (27 labels, same split): macro F1 0.9902,
+53 wrong of 5,375. Weakest intents: delivery_options 0.950,
+track_order 0.969, change_order 0.972. Measured locally with
+`python -m src.evaluate_intent`.
