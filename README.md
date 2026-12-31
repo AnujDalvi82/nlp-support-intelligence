@@ -37,6 +37,7 @@ Bag of Words and bigram Naive Bayes baselines, cosine-similarity ticket search, 
 - `src/train.py` - train the TF-IDF + Logistic Regression model
 - `src/predict.py` - predict one ticket with confidence
 - `api/main.py` - small FastAPI service
+- `app.py` - small Streamlit app to test predictions
 - `tests/` - unit tests
 
 ## Run
@@ -47,6 +48,7 @@ python -m nltk.downloader stopwords wordnet
 python -m src.train
 python -m src.predict
 uvicorn api.main:app --reload
+streamlit run app.py
 ```
 
 Then POST to `/predict`:
