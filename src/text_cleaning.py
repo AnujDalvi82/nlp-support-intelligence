@@ -7,8 +7,15 @@ and lemmatizes by default (stemming is the comparison option).
 
 import re
 
+import nltk
 from nltk.corpus import stopwords
 from nltk.stem import PorterStemmer, WordNetLemmatizer
+
+for _resource, _package in [("corpora/stopwords", "stopwords"), ("corpora/wordnet", "wordnet")]:
+    try:
+        nltk.data.find(_resource)
+    except LookupError:
+        nltk.download(_package, quiet=True)
 
 STOP = set(stopwords.words("english"))
 
