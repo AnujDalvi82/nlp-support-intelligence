@@ -1,0 +1,6 @@
+.git
+__pycache__
+playground
+models
+logs
+.pytest_cache
