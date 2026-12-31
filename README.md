@@ -55,6 +55,16 @@ Then POST to `/predict`:
 {"text": "where is my refund money"}
 ```
 
+Example predictions from the locally trained model:
+
+```
+where is my refund money -> {'category': 'REFUND', 'confidence': 1.0}
+I cannot login to my account -> {'category': 'ACCOUNT', 'confidence': 0.9999}
+please cancel my subscription -> {'category': 'SUBSCRIPTION', 'confidence': 0.9561}
+```
+
+Full local training output: `reports/training-report.md`.
+
 ## Tests
 
 ```bash
