@@ -6,7 +6,7 @@ Run from the project root:
 
 import streamlit as st
 
-from src.predict import predict_ticket
+from src.methods import METHODS, predict_with_method
 from src.text_cleaning import clean, tokens
 
 st.set_page_config(page_title="NLP Support Intelligence", page_icon="🎫")
@@ -25,12 +25,15 @@ examples = [
 
 example = st.selectbox("Try an example, or write your own below", [""] + examples)
 text = st.text_area("Ticket text", value=example, height=100)
+method = st.selectbox("Classification method", METHODS)
+st.caption("First use of Word2Vec or GloVe trains or downloads that method, so it takes longer. After that it is cached.")
 
 if st.button("Predict category", type="primary"):
     if not text.strip():
         st.warning("Write a ticket first.")
     else:
-        result = predict_ticket(text)
+        with st.spinner(f"Running {method}..."):
+            result = predict_with_method(text, method)
         st.success(f"Category: {result['category']}")
         st.metric("Confidence", f"{result['confidence']:.2%}")
         with st.expander("How the text was cleaned"):
